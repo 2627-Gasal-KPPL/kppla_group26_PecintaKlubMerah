@@ -8,9 +8,24 @@ Data disimpan di memori (list Python) dan hilang saat aplikasi ditutup.
 
 def ask_amount():
     """Meminta jumlah sampai valid: bilangan bulat lebih dari 0."""
+    while True:
+        text = input("Jumlah pengeluaran: ").strip()
+        if text.isdecimal():
+            try:
+                amount = int(text)
+            except ValueError:  # angka terlalu panjang untuk diproses
+                amount = 0
+            if amount > 0:
+                return amount
+        print("Jumlah harus berupa angka lebih dari 0")
 
 def ask_category():
     """Meminta kategori sampai tidak kosong, disimpan dalam huruf kecil."""
+    while True:
+        text = input("Kategori: ").strip().lower()
+        if text:
+            return text
+        print("Kategori tidak boleh kosong")
 
 def add_expense(daftar):
     """UC1 (R1): menambah pengeluaran baru."""
