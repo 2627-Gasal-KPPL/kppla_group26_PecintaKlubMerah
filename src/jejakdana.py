@@ -29,12 +29,24 @@ def ask_category():
 
 def add_expense(daftar):
     """UC1 (R1): menambah pengeluaran baru."""
+    jumlah = ask_amount()
+    kategori = ask_category()
+    daftar.append({"jumlah": jumlah, "kategori": kategori})
+    print(f"Pengeluaran {len(daftar)} ditambahkan: Rp{jumlah} ({kategori})")
 
 def print_expense(nomor, item):
     """Mencetak satu baris pengeluaran: <nomor>. Rp<jumlah> - <kategori>."""
+    jumlah = item["jumlah"]
+    kategori = item["kategori"]
+    print(f"{nomor}. Rp{jumlah} - {kategori}")
 
 def list_expenses(daftar):
     """UC2 (R2): menampilkan semua pengeluaran."""
+    if not daftar:
+        print("Daftar pengeluaran masih kosong")
+        return
+    for nomor, item in enumerate(daftar, start=1):
+        print_expense(nomor, item)
 
 def ask_keyword():
     """Meminta kata pencarian sampai tidak kosong."""
