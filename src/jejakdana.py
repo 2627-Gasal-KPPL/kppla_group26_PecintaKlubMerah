@@ -1,0 +1,67 @@
+"""JejakDana - aplikasi CLI untuk mencatat pengeluaran.
+
+Perintah: add, list, delete, total, search, exit
+Data disimpan di memori (list Python) dan hilang saat aplikasi ditutup.
+"""
+
+# ===== Fitur add, list, search (R1, R2, R5) =====
+
+def ask_amount():
+    """Meminta jumlah sampai valid: bilangan bulat lebih dari 0."""
+
+def ask_category():
+    """Meminta kategori sampai tidak kosong, disimpan dalam huruf kecil."""
+
+def add_expense(daftar):
+    """UC1 (R1): menambah pengeluaran baru."""
+
+def print_expense(nomor, item):
+    """Mencetak satu baris pengeluaran: <nomor>. Rp<jumlah> - <kategori>."""
+
+def list_expenses(daftar):
+    """UC2 (R2): menampilkan semua pengeluaran."""
+
+def ask_keyword():
+    """Meminta kata pencarian sampai tidak kosong."""
+
+def search_expenses(daftar):
+    """UC5 (R5): mencari pengeluaran berdasarkan kata pada kategori."""
+
+# ===== Fitur delete, total (R3, R4) =====
+
+def delete_expense(daftar):
+    """UC3 (R3): menghapus pengeluaran berdasarkan nomor."""
+
+def total_expenses(daftar):
+    """UC4 (R4): menampilkan total seluruh pengeluaran."""
+
+# ===== Program utama =====
+
+def main():
+    daftar_pengeluaran = []
+    while True:
+        try:
+            perintah = input("> ").strip().lower()
+            if perintah == "":
+                continue
+            if perintah == "add":
+                add_expense(daftar_pengeluaran)
+            elif perintah == "list":
+                list_expenses(daftar_pengeluaran)
+            elif perintah == "delete":
+                delete_expense(daftar_pengeluaran)
+            elif perintah == "total":
+                total_expenses(daftar_pengeluaran)
+            elif perintah == "search":
+                search_expenses(daftar_pengeluaran)
+            elif perintah == "exit":
+                print("Sampai jumpa!")
+                break
+            else:
+                print("Perintah tidak dikenal. Pilih: add, list, delete, total, search, exit")
+        except (EOFError, KeyboardInterrupt):
+            print("\nSampai jumpa!")
+            break
+
+if __name__ == "__main__":
+    main()
