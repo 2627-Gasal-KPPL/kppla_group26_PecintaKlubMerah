@@ -58,6 +58,22 @@ def search_expenses(daftar):
 
 def delete_expense(daftar):
     """UC3 (R3): menghapus pengeluaran berdasarkan nomor."""
+    if not daftar:
+        print("Tidak ada pengeluaran untuk dihapus")
+        return
+    text = input("Nomor pengeluaran: ").strip()
+    if not text.isdecimal():
+        print("Nomor harus berupa angka")
+        return
+    try:
+        nomor = int(text)
+    except ValueError:  # angka terlalu panjang untuk diproses
+        nomor = 0
+    if not 1 <= nomor <= len(daftar):
+        print("Nomor tidak ditemukan")
+        return
+    daftar.pop(nomor - 1)
+    print(f"Pengeluaran {nomor} dihapus")
 
 def total_expenses(daftar):
     """UC4 (R4): menampilkan total seluruh pengeluaran."""
