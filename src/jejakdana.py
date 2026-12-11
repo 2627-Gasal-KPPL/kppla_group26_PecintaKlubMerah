@@ -58,6 +58,14 @@ def ask_keyword():
 
 def search_expenses(daftar):
     """UC5 (R5): mencari pengeluaran berdasarkan kata pada kategori."""
+    kata = ask_keyword()
+    ditemukan = False
+    for nomor, item in enumerate(daftar, start=1):
+        if kata in item["kategori"]:
+            print_expense(nomor, item)  # nomor asli, bukan nomor hasil cari
+            ditemukan = True
+    if not ditemukan:
+        print("Tidak ada pengeluaran yang sesuai")
 
 # ===== Fitur delete, total (R3, R4) =====
 
