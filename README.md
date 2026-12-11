@@ -4,8 +4,10 @@ Aplikasi CLI untuk mencatat pengeluaran pribadi dengan cara sederhana lewat term
 
 ## Anggota
 
-- Azka Fairus Syamsa (NRP: 5025251067)
-- Muhammad Ludaka Firdaus (NRP: 5025251102)
+| Nama                    | NRP        |
+| ----------------------- | ---------- |
+| Azka Fairus Syamsa      | 5025251067 |
+| Muhammad Ludaka Firdaus | 5025251102 |
 
 ## Cara Menjalankan
 
