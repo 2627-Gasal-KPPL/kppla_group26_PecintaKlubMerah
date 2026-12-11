@@ -50,6 +50,11 @@ def list_expenses(daftar):
 
 def ask_keyword():
     """Meminta kata pencarian sampai tidak kosong."""
+    while True:
+        text = input("Kata pencarian: ").strip().lower()
+        if text:
+            return text
+        print("Kata pencarian tidak boleh kosong")
 
 def search_expenses(daftar):
     """UC5 (R5): mencari pengeluaran berdasarkan kata pada kategori."""
