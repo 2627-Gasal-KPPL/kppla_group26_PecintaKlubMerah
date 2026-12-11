@@ -77,6 +77,8 @@ def delete_expense(daftar):
 
 def total_expenses(daftar):
     """UC4 (R4): menampilkan total seluruh pengeluaran."""
+    total = sum(item["jumlah"] for item in daftar)
+    print(f"Total pengeluaran: Rp{total}")
 
 # ===== Program utama =====
 
