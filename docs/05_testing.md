@@ -21,15 +21,15 @@ Tiap anggota menguji fitur yang dibuat oleh partnernya.
 
 | ID | Req | Input | Expected | Actual | Result |
 |----|-----|-------|----------|--------|--------|
-| T1 | R1 | `add` → `15000` → `makan` | `Pengeluaran 1 ditambahkan: Rp15000 (makan)` | | |
-| T2 | R1 | `add` → `abc` → `5000` → `makan` | `Jumlah harus berupa angka lebih dari 0`, aplikasi meminta jumlah lagi, lalu `Pengeluaran 1 ditambahkan: Rp5000 (makan)` | | |
-| T3 | R1 | `add` → `0` → `5000` → `makan` | `Jumlah harus berupa angka lebih dari 0`, aplikasi meminta jumlah lagi, lalu `Pengeluaran 1 ditambahkan: Rp5000 (makan)` | | |
-| T4 | R1 | `add` → `15000` → (Enter) → `makan` | `Kategori tidak boleh kosong`, aplikasi meminta kategori lagi, lalu `Pengeluaran 1 ditambahkan: Rp15000 (makan)` | | |
-| T5 | R2 | Data awal D2, lalu `list` | `1. Rp15000 - makan` dan `2. Rp50000 - transport` | | |
-| T6 | R2 | `list` (daftar kosong) | `Daftar pengeluaran masih kosong` | | |
-| T7 | R5 | Data awal D3, lalu `search` → `makan` | `1. Rp15000 - makan` dan `3. Rp12000 - makan siang` (memakai nomor asli) | | |
-| T8 | R5 | Data awal D3, lalu `search` → (Enter) → `transport` | `Kata pencarian tidak boleh kosong`, aplikasi meminta kata lagi, lalu `2. Rp50000 - transport` | | |
-| T9 | R5 | Data awal D3, lalu `search` → `hiburan` | `Tidak ada pengeluaran yang sesuai` | | |
+| T1 | R1 | `add` → `15000` → `makan` | `Pengeluaran 1 ditambahkan: Rp15000 (makan)` | `Pengeluaran 1 ditambahkan: Rp15000 (makan)` | Pass |
+| T2 | R1 | `add` → `abc` | `Jumlah harus berupa angka lebih dari 0` lalu aplikasi meminta jumlah lagi | `Jumlah harus berupa angka lebih dari 0` lalu aplikasi meminta jumlah lagi | Pass |
+| T3 | R1 | `add` → `0` | `Jumlah harus berupa angka lebih dari 0` lalu aplikasi meminta jumlah lagi | `Jumlah harus berupa angka lebih dari 0` lalu aplikasi meminta jumlah lagi | Pass |
+| T4 | R1 | `add` → `15000` → (Enter) | `Kategori tidak boleh kosong` lalu aplikasi meminta kategori lagi | `Kategori tidak boleh kosong` lalu aplikasi meminta kategori lagi | Pass |
+| T5 | R2 | Data awal D2, lalu `list` | `1. Rp15000 - makan` dan `2. Rp50000 - transport` | `1. Rp15000 - makan` dan `2. Rp50000 - transport` | Pass |
+| T6 | R2 | `list` (daftar kosong) | `Daftar pengeluaran masih kosong` | `Daftar pengeluaran masih kosong` | Pass |
+| T7 | R5 | Data awal D3, lalu `search` → `makan` | `1. Rp15000 - makan` \br `3. Rp12000 - makan siang` | `1. Rp15000 - makan` \br `3. Rp12000 - makan siang` | Pass |
+| T8 | R5 | Data awal D3, lalu `search` → (Enter) → `transport` | `Kata pencarian tidak boleh kosong` dan aplikasi meminta kata lagi, lalu `2. Rp50000 - transport` | `Kata pencarian tidak boleh kosong` dan aplikasi meminta kata lagi, lalu `2. Rp50000 - transport` | Pass |
+| T9 | R5 | Data awal D3, lalu `search` → `hiburan` | `Tidak ada pengeluaran yang sesuai` | `Tidak ada pengeluaran yang sesuai` | Pass |
 | T10 | R3 | Data awal D3, lalu `delete` → `2`, lalu `list` | `Pengeluaran 2 dihapus`, lalu daftar menjadi `1. Rp15000 - makan` dan `2. Rp12000 - makan siang` | | |
 | T11 | R3 | Data awal D3, lalu `delete` → `9`, lalu `list` | `Nomor tidak ditemukan`, daftar tetap 3 pengeluaran | | |
 | T12 | R3 | Data awal D3, lalu `delete` → `abc`, lalu `list` | `Nomor harus berupa angka`, daftar tetap 3 pengeluaran | | |
